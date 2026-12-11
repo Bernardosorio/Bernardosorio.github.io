@@ -387,7 +387,7 @@
 
     <div class="sobre__content">
       <p class="sobre__eyebrow">About</p>
-      <h2 class="sobre__title">WHO<br>I AM</h2>
+      <h2 class="sobre__title">WHO I AM</h2>
       <div class="sobre__rule"></div>
       <p class="sobre__text">Motion Designer and Video Editor with over <span class="sobre__highlight">15 years of experience</span> in audiovisual production. At MJV I have delivered projects for major brands such as <span class="sobre__highlight">Bradesco Seguros, Coca-Cola, Claro, Unilever, L'Oréal, Electrolux and GSK.</span> Today I lead audiovisual production at MJV, combining creativity, automation and generative AI every day to deliver higher quality in less time.</p>
       <p class="sobre__personal">
@@ -502,6 +502,11 @@
 <script>
 // ── Nav ──
 window.addEventListener('scroll',()=>document.getElementById('nav').classList.toggle('solid',scrollY>50));
+
+// ── Lang choice (remembered) ──
+document.querySelectorAll('.lang a[hreflang]').forEach(a => a.addEventListener('click', () => {
+  try { localStorage.setItem('bm-lang', a.hreflang.indexOf('pt') === 0 ? 'pt' : 'en'); } catch (e) {}
+}));
 
 // ── Reveal ──
 const obs = new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('on');}),{threshold:.08});

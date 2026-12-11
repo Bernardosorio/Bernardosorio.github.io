@@ -4,6 +4,18 @@
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Bernardo Rodrigues — Motion Designer & Editor</title>
+  <script id="lang-redirect">
+  // Abre a versão em inglês para quem não usa o navegador em português.
+  // A escolha manual no seletor PT / EN fica salva e tem prioridade.
+  (function () {
+    var saved = null;
+    try { saved = localStorage.getItem('bm-lang'); } catch (e) {}
+    if (saved === 'pt') return;
+    var lang = (navigator.languages && navigator.languages[0]) || navigator.language || '';
+    var isBot = /bot|crawl|spider|slurp|lighthouse/i.test(navigator.userAgent);
+    if (saved === 'en' || (!saved && !isBot && !/^pt\b/i.test(lang))) location.replace('en/' + location.hash);
+  })();
+  </script>
   <link rel="alternate" hreflang="pt-BR" href="https://bemotion.com.br/"/>
   <link rel="alternate" hreflang="en" href="https://bemotion.com.br/en/"/>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
@@ -502,6 +514,11 @@
 <script>
 // ── Nav ──
 window.addEventListener('scroll',()=>document.getElementById('nav').classList.toggle('solid',scrollY>50));
+
+// ── Lang choice (remembered) ──
+document.querySelectorAll('.lang a[hreflang]').forEach(a => a.addEventListener('click', () => {
+  try { localStorage.setItem('bm-lang', a.hreflang.indexOf('pt') === 0 ? 'pt' : 'en'); } catch (e) {}
+}));
 
 // ── Reveal ──
 const obs = new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('on');}),{threshold:.08});
